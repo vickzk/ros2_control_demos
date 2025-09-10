@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="colab">
+
+  <xacro:property name="prismatic_link_size_xy" value="0.1"/>
+  <xacro:property name="prismatic_link_height" value="0.5"/>
+
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+
+  <link name="prismatic_base_link">
+    <visual>
+      <geometry>
+        <box size="${prismatic_link_size_xy} ${prismatic_link_size_xy} ${prismatic_link_height}"/>
+      </geometry>
+      <material name="white"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+    </visual>
+  </link>
+
+  <link name="prismatic_movable_link">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="${prismatic_link_size_xy} ${prismatic_link_size_xy} ${prismatic_link_height}"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="boom_joint" type="prismatic">
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <parent link="prismatic_base_link"/>
+    <child link="prismatic_movable_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="0.1" lower="0" upper="${prismatic_link_height}" velocity="0.5"/>
+  </joint>
+
+</robot>
